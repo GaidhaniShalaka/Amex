@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shalaka Gaidhani — Data Analyst · Resy Credit Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --amex-blue: #006FCF;
+  --amex-blue-dark: #005BAA;
+  --amex-blue-deeper: #003F7F;
+  --amex-blue-light: #E8F2FC;
+  --amex-blue-mid: #B8D7F5;
+  --amex-gold: #B8960C;
+  --amex-gold-light: #F5E6A3;
+  --amex-platinum: #E8E8E8;
+  --amex-navy: #002663;
+  --bg: #F7F8FA;
+  --bg2: #FFFFFF;
+  --card: #FFFFFF;
+  --text: #1A1F36;
+  --text2: #4F566B;
+  --text3: #8898AA;
+  --border: #E3E8EE;
+  --border2: #C8D4E0;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-blue: 0 6px 24px rgba(0,111,207,0.2);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── CURSOR ── */
+#cur{
+  width:10px;height:10px;
+  background:var(--amex-blue);
+  border-radius:50%;
+  position:fixed;pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .2s,height .2s,background .2s;
+}
+#cur-ring{
+  width:34px;height:34px;
+  border:1.5px solid rgba(0,111,207,.35);
+  border-radius:50%;
+  position:fixed;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:width .25s,height .25s;
+}
+
+/* ── TOP STRIPE ── */
+.top-stripe{
+  height:4px;
+  background:linear-gradient(90deg, var(--amex-navy) 0%, var(--amex-blue) 40%, var(--amex-gold) 100%);
+}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(255,255,255,.97);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+}
+.nav-inner{
+  max-width:1160px;margin:0 auto;
+  padding:0 32px;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-logo-mark{
+  height:28px;
+  background:var(--amex-blue);
+  border-radius:4px;
+  padding:0 10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:white;
+}
+.nav-logo-sep{
+  width:1px;height:18px;
+  background:var(--border2);
+}
+.nav-logo-name{
+  font-size:.88rem;font-weight:700;
+  color:var(--text);letter-spacing:-.01em;
+}
+.nav-links{display:flex;gap:4px;list-style:none;}
+.nav-links a{
+  font-size:.74rem;font-weight:500;
+  color:var(--text2);text-decoration:none;
+  padding:6px 12px;border-radius:6px;
+  transition:all .15s;
+}
+.nav-links a:hover{background:var(--amex-blue-light);color:var(--amex-blue);}
+.nav-cta{
+  background:var(--amex-blue);color:white;
+  padding:8px 20px;border-radius:6px;
+  font-size:.74rem;font-weight:600;
+  text-decoration:none;cursor:none;
+  transition:all .2s;
+  box-shadow:var(--shadow-blue);
+}
+.nav-cta:hover{background:var(--amex-blue-dark);transform:translateY(-1px);}
+
+/* ── HERO ── */
+.hero-wrap{background:white;border-bottom:1px solid var(--border);}
+.hero{
+  max-width:1160px;margin:0 auto;
+  padding:80px 32px 64px;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:56px;align-items:center;
+}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--amex-blue-light);
+  border:1px solid var(--amex-blue-mid);
+  color:var(--amex-blue);
+  font-size:.68rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:6px 14px;border-radius:4px;
+  margin-bottom:22px;
+  animation:fadeUp .6s ease both;
+}
+.hero-tag-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--amex-blue);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+
+.hero-name{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(2.8rem,4.5vw,4.4rem);
+  font-weight:700;letter-spacing:-.02em;
+  line-height:.95;color:var(--text);
+  margin-bottom:6px;
+  animation:fadeUp .6s .06s ease both;
+}
+.hero-name-italic{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(2.8rem,4.5vw,4.4rem);
+  font-weight:400;font-style:italic;
+  color:var(--amex-blue);
+  line-height:1;margin-bottom:28px;
+  animation:fadeUp .6s .12s ease both;
+}
+.hero-role{
+  font-size:.92rem;font-weight:600;
+  color:var(--text2);margin-bottom:14px;
+  animation:fadeUp .6s .16s ease both;
+  display:flex;align-items:center;gap:8px;
+}
+.hero-role::before{
+  content:'';width:20px;height:2px;
+  background:var(--amex-gold);flex-shrink:0;
+}
+.hero-desc{
+  font-size:.88rem;line-height:1.8;
+  color:var(--text2);max-width:520px;
+  margin-bottom:34px;
+  animation:fadeUp .6s .2s ease both;
+}
+.hero-desc strong{color:var(--text);font-weight:600;}
+
+.hero-btns{
+  display:flex;gap:12px;flex-wrap:wrap;
+  animation:fadeUp .6s .26s ease both;
+}
+.hbtn-blue{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--amex-blue);color:white;
+  padding:12px 26px;border-radius:6px;
+  font-size:.78rem;font-weight:700;
+  text-decoration:none;cursor:none;
+  transition:all .2s;
+  box-shadow:var(--shadow-blue);
+  letter-spacing:.02em;
+}
+.hbtn-blue:hover{background:var(--amex-blue-dark);transform:translateY(-2px);box-shadow:0 10px 32px rgba(0,111,207,.3);}
+.hbtn-outline{
+  display:inline-flex;align-items:center;gap:8px;
+  background:white;color:var(--text);
+  padding:12px 26px;border-radius:6px;
+  font-size:.78rem;font-weight:700;
+  text-decoration:none;cursor:none;
+  border:1.5px solid var(--border2);
+  transition:all .2s;
+  letter-spacing:.02em;
+}
+.hbtn-outline:hover{border-color:var(--amex-blue);color:var(--amex-blue);transform:translateY(-2px);}
+
+/* Hero metrics */
+.hero-metrics{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);
+  border-radius:8px;overflow:hidden;
+  margin-top:44px;
+  animation:fadeUp .6s .32s ease both;
+}
+.hm-cell{
+  background:white;padding:18px 16px;
+  transition:background .2s;
+}
+.hm-cell:hover{background:var(--amex-blue-light);}
+.hm-val{
+  font-family:'Libre Baskerville',serif;
+  font-size:1.9rem;font-weight:700;
+  color:var(--amex-blue);line-height:1;
+  margin-bottom:4px;
+}
+.hm-label{
+  font-size:.62rem;font-weight:600;
+  color:var(--text3);text-transform:uppercase;
+  letter-spacing:.06em;line-height:1.4;
+}
+
+/* ── HERO RIGHT — AmEx Card ── */
+.hero-right{animation:fadeUp .6s .18s ease both;}
+
+/* Credit card style */
+.amex-card{
+  background:linear-gradient(135deg, var(--amex-navy) 0%, var(--amex-blue) 55%, #1A8FE3 100%);
+  border-radius:16px;
+  padding:28px 28px 24px;
+  color:white;
+  box-shadow:0 20px 60px rgba(0,38,99,.35), 0 4px 12px rgba(0,0,0,.2);
+  position:relative;overflow:hidden;
+  margin-bottom:16px;
+}
+.amex-card::before{
+  content:'';
+  position:absolute;top:-60px;right:-60px;
+  width:200px;height:200px;
+  background:rgba(255,255,255,.04);
+  border-radius:50%;
+}
+.amex-card::after{
+  content:'';
+  position:absolute;bottom:-40px;left:-40px;
+  width:160px;height:160px;
+  background:rgba(255,255,255,.04);
+  border-radius:50%;
+}
+.card-top{
+  display:flex;justify-content:space-between;
+  align-items:flex-start;margin-bottom:28px;
+}
+.card-chip{
+  width:40px;height:30px;
+  background:linear-gradient(135deg,#F5E6A3,#B8960C);
+  border-radius:5px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:2px;padding:4px;
+}
+.card-chip div{background:rgba(0,0,0,.2);border-radius:1px;}
+.card-brand{
+  font-family:'Libre Baskerville',serif;
+  font-size:.78rem;font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.85);
+  text-align:right;
+  line-height:1.3;
+}
+.card-name{
+  font-family:'Libre Baskerville',serif;
+  font-size:1.15rem;font-weight:700;
+  letter-spacing:.06em;
+  margin-bottom:4px;
+  text-shadow:0 1px 2px rgba(0,0,0,.2);
+}
+.card-title{font-size:.72rem;color:rgba(255,255,255,.65);letter-spacing:.08em;margin-bottom:20px;}
+.card-skills{
+  display:flex;flex-wrap:wrap;gap:6px;
+  margin-bottom:20px;
+}
+.card-skill{
+  font-size:.6rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.25);
+  padding:3px 10px;border-radius:3px;
+  backdrop-filter:blur(4px);
+}
+.card-footer{
+  display:flex;justify-content:space-between;
+  align-items:flex-end;
+  border-top:1px solid rgba(255,255,255,.15);
+  padding-top:16px;
+}
+.card-location{font-size:.65rem;color:rgba(255,255,255,.6);letter-spacing:.06em;}
+.card-status{
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.3);
+  color:white;
+  font-size:.6rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 10px;border-radius:3px;
+}
+
+/* Skill bars card */
+.skills-preview-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+  box-shadow:var(--shadow-sm);
+}
+.sp-title{
+  font-size:.7rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.08em;
+  color:var(--text3);margin-bottom:16px;
+}
+.sp-row{margin-bottom:10px;}
+.sp-label{
+  display:flex;justify-content:space-between;
+  font-size:.72rem;font-weight:600;color:var(--text2);
+  margin-bottom:5px;
+}
+.sp-label span:last-child{color:var(--amex-blue);font-size:.65rem;}
+.sp-track{height:5px;background:var(--bg);border-radius:100px;overflow:hidden;}
+.sp-fill{
+  height:100%;border-radius:100px;
+  background:linear-gradient(90deg,var(--amex-blue),#1A8FE3);
+  transform-origin:left;
+  animation:barGrow 1.4s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes barGrow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(18px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ── SECTION WRAPPER ── */
+.sec-wrap{max-width:1160px;margin:0 auto;padding:80px 32px;}
+
+.sec-eyebrow{
+  font-size:.65rem;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--amex-blue);
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:8px;
+}
+.sec-eyebrow::before{content:'';width:16px;height:2px;background:var(--amex-gold);}
+.sec-title{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(1.8rem,2.8vw,2.4rem);
+  font-weight:700;color:var(--text);
+  margin-bottom:8px;letter-spacing:-.01em;
+  line-height:1.15;
+}
+.sec-title em{font-style:italic;color:var(--amex-blue);}
+.sec-sub{
+  font-size:.88rem;color:var(--text2);
+  margin-bottom:48px;max-width:580px;
+  line-height:1.7;
+}
+
+/* ── JOB FIT SECTION ── */
+.fit-bg{background:var(--amex-navy);}
+.fit-inner{max-width:1160px;margin:0 auto;padding:72px 32px;}
+.fit-title{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(1.8rem,2.8vw,2.4rem);
+  font-weight:700;color:white;
+  margin-bottom:8px;
+}
+.fit-sub{font-size:.88rem;color:rgba(255,255,255,.6);margin-bottom:48px;}
+
+.fit-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.fit-card{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;padding:24px;
+  transition:background .2s,transform .2s;
+  opacity:0;transform:translateY(16px);
+  transition:opacity .5s,transform .5s,background .2s;
+}
+.fit-card.visible{opacity:1;transform:translateY(0);}
+.fit-card:hover{background:rgba(255,255,255,.12);transform:translateY(-3px);}
+
+.fit-req{
+  font-size:.62rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--amex-gold);margin-bottom:8px;
+}
+.fit-match{
+  font-size:.9rem;font-weight:700;
+  color:white;margin-bottom:8px;line-height:1.3;
+}
+.fit-proof{font-size:.76rem;line-height:1.65;color:rgba(255,255,255,.65);}
+.fit-check{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:12px;
+  font-size:.65rem;font-weight:700;
+  color:#4ADE80;
+  letter-spacing:.06em;text-transform:uppercase;
+}
+.fit-check::before{content:'✓';font-size:.8rem;}
+
+/* ── SKILLS ── */
+.skills-bg{background:white;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.sk-card{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px;padding:24px;
+  transition:all .2s;cursor:none;
+  opacity:0;transform:translateY(14px);
+  transition:opacity .5s,transform .5s,border-color .2s,box-shadow .2s;
+}
+.sk-card.visible{opacity:1;transform:translateY(0);}
+.sk-card:hover{
+  background:white;border-color:var(--amex-blue-mid);
+  box-shadow:var(--shadow-md);transform:translateY(-3px);
+}
+.sk-card.wide{grid-column:span 2;}
+.sk-icon{
+  width:38px;height:38px;border-radius:8px;
+  background:var(--amex-blue-light);
+  border:1px solid var(--amex-blue-mid);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;margin-bottom:14px;
+}
+.sk-name{font-size:.85rem;font-weight:700;color:var(--text);margin-bottom:6px;}
+.sk-desc{font-size:.73rem;line-height:1.65;color:var(--text2);margin-bottom:14px;}
+.sk-pills{display:flex;flex-wrap:wrap;gap:5px;}
+.sk-pill{
+  font-size:.6rem;font-weight:600;
+  padding:3px 9px;border-radius:4px;
+  background:white;border:1px solid var(--border2);
+  color:var(--text2);transition:all .2s;
+}
+.sk-pill:hover{background:var(--amex-blue-light);border-color:var(--amex-blue-mid);color:var(--amex-blue);}
+.sk-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:7px;margin-top:10px;
+}
+.sk-item{
+  display:flex;align-items:center;gap:7px;
+  font-size:.7rem;font-weight:600;color:var(--text2);
+  padding:7px 10px;
+  background:white;border:1px solid var(--border);
+  border-radius:6px;transition:all .2s;
+}
+.sk-item:hover{border-color:var(--amex-blue-mid);color:var(--amex-blue);}
+.sk-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--amex-blue);flex-shrink:0;
+}
+.sk-dot.gold{background:var(--amex-gold);}
+
+/* ── EXPERIENCE ── */
+.exp-bg{background:var(--bg);}
+
+.exp-list{display:flex;flex-direction:column;gap:16px;}
+
+.exp-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  opacity:0;transform:translateY(18px);
+  transition:opacity .6s,transform .6s,box-shadow .2s;
+}
+.exp-card.visible{opacity:1;transform:translateY(0);}
+.exp-card:hover{box-shadow:var(--shadow-md);}
+
+.exp-card-top{
+  padding:22px 26px 18px;
+  border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;
+  align-items:flex-start;gap:16px;flex-wrap:wrap;
+}
+.exp-role{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:4px;}
+.exp-company{
+  font-size:.78rem;color:var(--text2);
+  display:flex;align-items:center;gap:6px;
+}
+.exp-company::before{
+  content:'';width:5px;height:5px;border-radius:50%;
+  background:var(--amex-blue);flex-shrink:0;
+}
+.exp-badge{
+  background:var(--amex-blue-light);
+  border:1px solid var(--amex-blue-mid);
+  color:var(--amex-blue);
+  font-size:.65rem;font-weight:700;
+  padding:5px 12px;border-radius:4px;
+  white-space:nowrap;flex-shrink:0;letter-spacing:.03em;
+}
+.exp-card-body{padding:18px 26px 22px;}
+.exp-bullets{
+  list-style:none;display:flex;flex-direction:column;gap:9px;
+  margin-bottom:18px;
+}
+.exp-bullets li{
+  font-size:.79rem;line-height:1.72;
+  color:var(--text2);padding-left:16px;position:relative;
+}
+.exp-bullets li::before{
+  content:'';
+  position:absolute;left:0;top:9px;
+  width:5px;height:1px;background:var(--amex-blue);
+}
+.exp-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.exp-tag{
+  font-size:.6rem;font-weight:600;
+  padding:3px 9px;border-radius:4px;
+  background:var(--bg);border:1px solid var(--border);
+  color:var(--text2);transition:all .15s;
+}
+.exp-tag:hover{background:var(--amex-blue-light);border-color:var(--amex-blue-mid);color:var(--amex-blue);}
+
+/* ── IMPACT ── */
+.impact-bg{
+  background:linear-gradient(135deg, var(--amex-navy) 0%, var(--amex-blue-deeper) 50%, var(--amex-navy) 100%);
+}
+.impact-inner{max-width:1160px;margin:0 auto;padding:72px 32px;}
+.impact-eyebrow{
+  font-size:.65rem;font-weight:700;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--amex-gold);
+  display:flex;align-items:center;gap:8px;margin-bottom:8px;
+}
+.impact-eyebrow::before{content:'';width:16px;height:2px;background:var(--amex-gold);}
+.impact-title{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(1.8rem,2.8vw,2.4rem);
+  font-weight:700;color:white;margin-bottom:6px;
+}
+.impact-sub{font-size:.88rem;color:rgba(255,255,255,.55);margin-bottom:44px;}
+
+.impact-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+}
+.imp-card{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:10px;padding:26px 20px;
+  transition:background .2s,transform .2s;
+  opacity:0;transform:translateY(14px);
+  transition:opacity .5s,transform .5s,background .2s;
+}
+.imp-card.visible{opacity:1;transform:translateY(0);}
+.imp-card:hover{background:rgba(255,255,255,.14);transform:translateY(-3px);}
+.imp-icon{font-size:1.4rem;margin-bottom:12px;display:block;}
+.imp-num{
+  font-family:'Libre Baskerville',serif;
+  font-size:2.6rem;font-weight:700;
+  color:white;line-height:1;
+  margin-bottom:6px;letter-spacing:-.02em;
+}
+.imp-label{font-size:.74rem;line-height:1.55;color:rgba(255,255,255,.65);}
+
+/* ── PROJECTS ── */
+.proj-bg{background:white;border-top:1px solid var(--border);}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+.proj-card{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:12px;padding:28px;
+  transition:all .2s;cursor:none;
+  opacity:0;transform:translateY(18px);
+  transition:opacity .5s,transform .5s,border-color .2s,box-shadow .2s;
+  position:relative;overflow:hidden;
+}
+.proj-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--amex-blue),var(--amex-gold));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.proj-card.visible{opacity:1;transform:translateY(0);}
+.proj-card:hover{
+  background:white;border-color:var(--amex-blue-mid);
+  box-shadow:var(--shadow-md);transform:translateY(-4px);
+}
+.proj-card:hover::before{transform:scaleX(1);}
+.proj-num{
+  font-family:'Libre Baskerville',serif;
+  font-size:3rem;font-weight:700;
+  color:rgba(0,111,207,.07);
+  line-height:1;margin-bottom:6px;
+  transition:color .2s;
+}
+.proj-card:hover .proj-num{color:rgba(0,111,207,.12);}
+.proj-title{font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:9px;}
+.proj-desc{font-size:.76rem;line-height:1.7;color:var(--text2);margin-bottom:16px;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.proj-tag{
+  font-size:.6rem;font-weight:600;
+  padding:3px 9px;border-radius:4px;
+  background:var(--amex-blue-light);
+  color:var(--amex-blue);border:1px solid var(--amex-blue-mid);
+}
+
+/* ── EDUCATION ── */
+.edu-bg{background:var(--bg);}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+.edu-card{
+  background:white;border:1px solid var(--border);
+  border-radius:10px;padding:24px;
+  box-shadow:var(--shadow-sm);
+  transition:all .2s;
+  opacity:0;transform:translateY(14px);
+  transition:opacity .5s,transform .5s,box-shadow .2s;
+}
+.edu-card.visible{opacity:1;transform:translateY(0);}
+.edu-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);}
+.edu-bar{height:3px;border-radius:2px;margin-bottom:18px;background:linear-gradient(90deg,var(--amex-blue),var(--amex-gold));}
+.edu-icon{font-size:1.4rem;margin-bottom:10px;display:block;}
+.edu-yr{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amex-blue);margin-bottom:5px;}
+.edu-deg{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:4px;line-height:1.3;}
+.edu-sch{font-size:.7rem;color:var(--text2);margin-bottom:12px;line-height:1.4;}
+.edu-badge{
+  display:inline-block;
+  font-size:.6rem;font-weight:700;
+  padding:3px 10px;border-radius:4px;
+  background:var(--amex-blue-light);
+  color:var(--amex-blue);border:1px solid var(--amex-blue-mid);
+}
+
+/* ── CONTACT ── */
+.contact-bg{background:white;border-top:1px solid var(--border);}
+.contact-inner{max-width:680px;margin:0 auto;padding:90px 32px;text-align:center;}
+.contact-logo-mark{
+  width:60px;height:60px;
+  background:var(--amex-blue);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 24px;
+  font-size:.72rem;font-weight:800;letter-spacing:.1em;
+  color:white;text-transform:uppercase;
+  box-shadow:var(--shadow-blue);
+}
+.contact-title{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(1.8rem,3.5vw,3rem);
+  font-weight:700;color:var(--text);
+  margin-bottom:12px;letter-spacing:-.02em;line-height:1.1;
+}
+.contact-title em{font-style:italic;color:var(--amex-blue);}
+.contact-sub{font-size:.88rem;color:var(--text2);margin-bottom:36px;line-height:1.7;}
+.contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+.c-btn{
+  display:flex;align-items:center;gap:9px;
+  padding:12px 20px;
+  background:var(--bg);border:1.5px solid var(--border2);
+  border-radius:8px;color:var(--text);text-decoration:none;
+  font-size:.76rem;font-weight:600;cursor:none;
+  box-shadow:var(--shadow-sm);transition:all .2s;
+}
+.c-btn:hover{border-color:var(--amex-blue);color:var(--amex-blue);box-shadow:var(--shadow-blue);transform:translateY(-2px);}
+.c-btn-primary{background:var(--amex-blue);border-color:var(--amex-blue);color:white;}
+.c-btn-primary:hover{background:var(--amex-blue-dark);color:white !important;}
+.footer{margin-top:48px;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .hero{grid-template-columns:1fr;padding:80px 16px 52px;}
+  .hero-metrics{grid-template-columns:repeat(3,1fr);}
+  .sec-wrap{padding:60px 16px;}
+  .fit-inner,.impact-inner{padding:60px 16px;}
+  .fit-grid{grid-template-columns:1fr;}
+  .skills-grid{grid-template-columns:1fr;}
+  .sk-card.wide{grid-column:span 1;}
+  .impact-grid{grid-template-columns:repeat(2,1fr);}
+  .proj-grid{grid-template-columns:1fr;}
+  .nav-inner{padding:0 16px;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<div class="top-stripe"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="nav-logo-mark">AmEx</div>
+      <div class="nav-logo-sep"></div>
+      <div class="nav-logo-name">Shalaka Gaidhani</div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#fit">Role Fit</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Connect</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        Data Analyst · Resy Credit Platform &amp; Analytics
+      </div>
+      <h1 class="hero-name">Shalaka</h1>
+      <div class="hero-name-italic">Gaidhani</div>
+      <div class="hero-role">Data Analyst · Infrastructure · Governance · Analytics</div>
+      <p class="hero-desc">
+        Data analyst with experience supporting <strong>data infrastructure, governance, and stakeholder reporting</strong> across regulated and operational environments. Skilled in building pipelines, writing SQL and Python, developing dashboards, and collaborating cross-functionally to deliver <strong>scalable, well-governed analytics solutions</strong>.
+      </p>
+      <div class="hero-btns">
+        <a href="#fit" class="hbtn-blue">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Why I'm a Fit
+        </a>
+        <a href="#contact" class="hbtn-outline">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Get in Touch
+        </a>
+      </div>
+      <div class="hero-metrics">
+        <div class="hm-cell">
+          <div class="hm-val" data-target="60">0<span style="font-size:1.1rem">%</span></div>
+          <div class="hm-label">Manual Reporting Reduced</div>
+        </div>
+        <div class="hm-cell">
+          <div class="hm-val" data-target="15">0<span style="font-size:1.1rem">%</span></div>
+          <div class="hm-label">Forecast Accuracy Gained</div>
+        </div>
+        <div class="hm-cell">
+          <div class="hm-val" data-target="30">0<span style="font-size:1.1rem">%</span></div>
+          <div class="hm-label">Compliance Efficiency ↑</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AmEx-style card -->
+    <div class="hero-right">
+      <div class="amex-card">
+        <div class="card-top">
+          <div class="card-chip">
+            <div></div><div></div><div></div><div></div>
+          </div>
+          <div class="card-brand">American Express<br>Resy Platform</div>
+        </div>
+        <div class="card-name">SHALAKA GAIDHANI</div>
+        <div class="card-title">DATA ANALYST · SAN JOSE, CA</div>
+        <div class="card-skills">
+          <span class="card-skill">SQL</span>
+          <span class="card-skill">Python</span>
+          <span class="card-skill">dbt</span>
+          <span class="card-skill">Snowflake</span>
+          <span class="card-skill">ELT Pipelines</span>
+          <span class="card-skill">Data Governance</span>
+          <span class="card-skill">Tableau</span>
+          <span class="card-skill">Power BI</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-location">📍 San Jose, CA · Hybrid</span>
+          <span class="card-status">Available Now</span>
+        </div>
+      </div>
+
+      <div class="skills-preview-card">
+        <div class="sp-title">Core Proficiencies</div>
+        <div class="sp-row">
+          <div class="sp-label"><span>SQL & Data Pipelines</span><span>Expert</span></div>
+          <div class="sp-track"><div class="sp-fill" style="width:95%"></div></div>
+        </div>
+        <div class="sp-row">
+          <div class="sp-label"><span>Python & Automation</span><span>Advanced</span></div>
+          <div class="sp-track"><div class="sp-fill" style="width:88%;animation-delay:.2s"></div></div>
+        </div>
+        <div class="sp-row">
+          <div class="sp-label"><span>Data Governance & Compliance</span><span>Advanced</span></div>
+          <div class="sp-track"><div class="sp-fill" style="width:85%;animation-delay:.4s"></div></div>
+        </div>
+        <div class="sp-row">
+          <div class="sp-label"><span>BI & Dashboard Reporting</span><span>Expert</span></div>
+          <div class="sp-track"><div class="sp-fill" style="width:92%;animation-delay:.3s"></div></div>
+        </div>
+        <div class="sp-row">
+          <div class="sp-label"><span>Agile · SDLC · Documentation</span><span>Advanced</span></div>
+          <div class="sp-track"><div class="sp-fill" style="width:86%;animation-delay:.5s"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROLE FIT -->
+<div class="fit-bg" id="fit">
+  <div class="fit-inner">
+    <div class="reveal">
+      <div style="font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--amex-gold);display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <span style="width:16px;height:2px;background:var(--amex-gold);display:block;"></span>
+        Why I'm a Strong Fit
+      </div>
+      <div class="fit-title">Built for This Role</div>
+      <div class="fit-sub">Every requirement in the Resy Data Analyst job description maps directly to my experience.</div>
+    </div>
+    <div class="fit-grid">
+      <div class="fit-card">
+        <div class="fit-req">Requirement</div>
+        <div class="fit-match">Data Pipelines & Infrastructure</div>
+        <p class="fit-proof">Built and maintained scalable SQL and Python data pipelines at Realogic Works; migrated operational datasets from IPE to DWH improving data lineage and audit readiness.</p>
+        <div class="fit-check">Direct Match</div>
+      </div>
+      <div class="fit-card" style="transition-delay:.08s">
+        <div class="fit-req">Requirement</div>
+        <div class="fit-match">SQL & Python for Analysis</div>
+        <p class="fit-proof">Written complex SQL queries and Python scripts across banking, healthcare, and enterprise data environments. Automated reporting workflows reducing effort by 60%.</p>
+        <div class="fit-check">Direct Match</div>
+      </div>
+      <div class="fit-card" style="transition-delay:.16s">
+        <div class="fit-req">Requirement</div>
+        <div class="fit-match">Compliance & Data Privacy Controls</div>
+        <p class="fit-proof">Supported regulatory compliance and governance processes at Vibrent (HIPAA) and Winjit (Indian banking regulations, SIDBI). Maintained data traceability and audit trails.</p>
+        <div class="fit-check">Direct Match</div>
+      </div>
+      <div class="fit-card" style="transition-delay:.24s">
+        <div class="fit-req">Requirement</div>
+        <div class="fit-match">dbt, Snowflake & Modern Data Stack</div>
+        <p class="fit-proof">Exposure to Snowflake and dbt concepts; hands-on ELT processes, data modeling, DWH design, and Git working knowledge per current role at Realogic Works.</p>
+        <div class="fit-check">Growing Proficiency</div>
+      </div>
+      <div class="fit-card" style="transition-delay:.32s">
+        <div class="fit-req">Requirement</div>
+        <div class="fit-match">Cross-Functional Collaboration</div>
+        <p class="fit-proof">Regularly partnered with Engineering, Product, QA, Finance, and Marketing stakeholders across NIH, banking, and media clients. Facilitated JAD sessions and requirement workshops.</p>
+        <div class="fit-check">Direct Match</div>
+      </div>
+      <div class="fit-card" style="transition-delay:.4s">
+        <div class="fit-req">Requirement</div>
+        <div class="fit-match">Documentation & Data Quality</div>
+        <p class="fit-proof">Authored BRDs, FSDs, RTMs, data flow diagrams, process flows, test plans, and acceptance criteria. Defined validation rules and led UAT cycles across multiple client environments.</p>
+        <div class="fit-check">Direct Match</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="skills-bg" id="skills">
+  <div class="sec-wrap">
+    <div class="reveal">
+      <div class="sec-eyebrow">Skill Set</div>
+      <div class="sec-title">Technical &amp; Analytical <em>Toolkit</em></div>
+      <div class="sec-sub">A well-rounded skill set aligned to the Resy Data Analyst role — from data infrastructure and governance to analytics and stakeholder communication.</div>
+    </div>
+    <div class="skills-grid">
+      <div class="sk-card wide reveal">
+        <div class="sk-icon">🗄️</div>
+        <div class="sk-name">Data Engineering & Pipelines</div>
+        <p class="sk-desc">End-to-end ETL/ELT pipeline development, data modeling, DWH design, and migration. Hands-on SQL and Python for data transformation, validation, and automation across regulated environments.</p>
+        <div class="sk-grid">
+          <div class="sk-item"><span class="sk-dot"></span>SQL (Advanced)</div>
+          <div class="sk-item"><span class="sk-dot"></span>Python</div>
+          <div class="sk-item"><span class="sk-dot"></span>ELT Pipelines</div>
+          <div class="sk-item"><span class="sk-dot"></span>Data Modeling</div>
+          <div class="sk-item"><span class="sk-dot"></span>DWH Fundamentals</div>
+          <div class="sk-item"><span class="sk-dot gold"></span>Snowflake (Exposure)</div>
+          <div class="sk-item"><span class="sk-dot gold"></span>dbt (Exposure)</div>
+          <div class="sk-item"><span class="sk-dot"></span>Git (Working Knowledge)</div>
+          <div class="sk-item"><span class="sk-dot"></span>Data Validation</div>
+        </div>
+      </div>
+      <div class="sk-card reveal" style="transition-delay:.1s">
+        <div class="sk-icon">🔒</div>
+        <div class="sk-name">Data Governance & Compliance</div>
+        <p class="sk-desc">Data privacy controls, compliance documentation, audit support, reporting accuracy, risk mitigation, and data quality monitoring across HIPAA and banking-regulated environments.</p>
+        <div class="sk-pills">
+          <span class="sk-pill">Data Privacy Controls</span>
+          <span class="sk-pill">Audit Support</span>
+          <span class="sk-pill">HIPAA</span>
+          <span class="sk-pill">Compliance Docs</span>
+          <span class="sk-pill">Data Quality</span>
+          <span class="sk-pill">RTM</span>
+        </div>
+      </div>
+      <div class="sk-card reveal" style="transition-delay:.18s">
+        <div class="sk-icon">📊</div>
+        <div class="sk-name">Analytics & BI Reporting</div>
+        <p class="sk-desc">KPI dashboards, recurring reporting cycles, trend analysis, and executive-ready visualizations using Tableau and Power BI. Excel advanced formulas, macros, and XLOOKUP for operational reporting.</p>
+        <div class="sk-pills">
+          <span class="sk-pill">Tableau</span>
+          <span class="sk-pill">Power BI</span>
+          <span class="sk-pill">KPI Tracking</span>
+          <span class="sk-pill">Excel Macros</span>
+          <span class="sk-pill">LOD Expressions</span>
+          <span class="sk-pill">XLOOKUP</span>
+        </div>
+      </div>
+      <div class="sk-card reveal" style="transition-delay:.26s">
+        <div class="sk-icon">📋</div>
+        <div class="sk-name">Business Analysis & Documentation</div>
+        <p class="sk-desc">Project charters, BRDs, FSDs, data flow diagrams, use cases, process flows, gap analysis, requirements traceability, and change management documentation.</p>
+        <div class="sk-pills">
+          <span class="sk-pill">BRD / FRS / FSD</span>
+          <span class="sk-pill">Use Cases</span>
+          <span class="sk-pill">Data Flow Diagrams</span>
+          <span class="sk-pill">Gap Analysis</span>
+          <span class="sk-pill">RTM</span>
+        </div>
+      </div>
+      <div class="sk-card reveal" style="transition-delay:.34s">
+        <div class="sk-icon">⚙️</div>
+        <div class="sk-name">SDLC & Agile Delivery</div>
+        <p class="sk-desc">Agile (Scrum) and Waterfall delivery. User stories, acceptance criteria, sprint planning, backlog grooming, test planning, QA and UAT support using Jira and Confluence.</p>
+        <div class="sk-pills">
+          <span class="sk-pill">Agile / Scrum</span>
+          <span class="sk-pill">User Stories</span>
+          <span class="sk-pill">UAT</span>
+          <span class="sk-pill">Jira</span>
+          <span class="sk-pill">Confluence</span>
+          <span class="sk-pill">Sprint Planning</span>
+        </div>
+      </div>
+      <div class="sk-card reveal" style="transition-delay:.42s">
+        <div class="sk-icon">🤝</div>
+        <div class="sk-name">Stakeholder & Client Management</div>
+        <p class="sk-desc">Stakeholder interviews, JAD sessions, requirement workshops, cross-functional alignment with Engineering, Product, Finance, and Marketing teams. Executive presentations and status reporting.</p>
+        <div class="sk-pills">
+          <span class="sk-pill">JAD Sessions</span>
+          <span class="sk-pill">Workshops</span>
+          <span class="sk-pill">Exec Reporting</span>
+          <span class="sk-pill">Cross-Functional</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="exp-bg" id="experience">
+  <div class="sec-wrap">
+    <div class="reveal">
+      <div class="sec-eyebrow">Career</div>
+      <div class="sec-title">Work <em>Experience</em></div>
+      <div class="sec-sub">A track record of delivering data infrastructure, governance, and analytics solutions across healthcare, banking, and enterprise platforms.</div>
+    </div>
+    <div class="exp-list">
+
+      <div class="exp-card">
+        <div class="exp-card-top">
+          <div>
+            <div class="exp-role">Statistical Data Scientist & Analyst</div>
+            <div class="exp-company">Realogic Works LLC · Sunnyvale, United States</div>
+          </div>
+          <div class="exp-badge">Sep 2024 — Present</div>
+        </div>
+        <div class="exp-card-body">
+          <ul class="exp-bullets">
+            <li>Partner with supply chain, finance, and IT stakeholders to gather requirements and design scalable data pipelines and reporting workflows supporting operational planning.</li>
+            <li>Develop and maintain KPI dashboards and recurring analytics reports using SQL, Tableau, and Power BI to monitor operational metrics and provide decision-support insights.</li>
+            <li>Translate business requirements into functional specifications, process flows, and acceptance criteria ensuring alignment between analytics solutions and stakeholder objectives.</li>
+            <li>Write complex SQL queries and Python scripts to transform raw data into structured datasets for reporting and analysis.</li>
+            <li>Support data quality validation, testing, and UAT activities — defining validation rules and reconciling discrepancies across systems.</li>
+            <li>Contribute to data governance initiatives ensuring data traceability, documentation, and compliance with enterprise standards.</li>
+            <li>Assisted migration of operational and financial datasets from IPE to DWH, improving data lineage, documentation, and audit readiness.</li>
+            <li>Automated manual reporting processes using Excel macros, advanced lookups, and LOD expressions — improving efficiency and reducing errors.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">SQL</span><span class="exp-tag">Python</span>
+            <span class="exp-tag">Tableau</span><span class="exp-tag">Power BI</span>
+            <span class="exp-tag">Data Governance</span><span class="exp-tag">DWH Migration</span>
+            <span class="exp-tag">KPI Dashboards</span><span class="exp-tag">UAT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-card" style="transition-delay:.1s">
+        <div class="exp-card-top">
+          <div>
+            <div class="exp-role">Research Assistant</div>
+            <div class="exp-company">Michigan Technological University · Houghton, US</div>
+          </div>
+          <div class="exp-badge">May 2023 — Mar 2024</div>
+        </div>
+        <div class="exp-card-body">
+          <ul class="exp-bullets">
+            <li>Performed image annotation on MRI chest scans, contributing to AI-driven healthcare research with attention to detail and logical decision-making.</li>
+            <li>Developed generative AI models for endometriosis detection from EHRs using Python, PyTorch, LLM, and TensorFlow.</li>
+            <li>Conducted data analysis on large biomedical datasets (EHR), identifying new predictive markers for disease progression with a 15% accuracy improvement.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">Python</span><span class="exp-tag">PyTorch</span>
+            <span class="exp-tag">EHR Analytics</span><span class="exp-tag">Deep Learning</span><span class="exp-tag">TensorFlow</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-card" style="transition-delay:.2s">
+        <div class="exp-card-top">
+          <div>
+            <div class="exp-role">Sr. Analyst</div>
+            <div class="exp-company">Vibrent Digital Health Solutions (NIH) · Pune, India</div>
+          </div>
+          <div class="exp-badge">Nov 2019 — Aug 2022</div>
+        </div>
+        <div class="exp-card-body">
+          <ul class="exp-bullets">
+            <li>Collaborated with NIH stakeholders, product owners, and engineering teams to gather and document business and functional requirements (BRDs, FSDs, data flow diagrams) for healthcare research platforms.</li>
+            <li>Defined data validation rules, reporting logic, and dashboard requirements to ensure accurate program performance tracking.</li>
+            <li>Supported regulatory compliance and data governance processes, ensuring traceability and alignment with public health reporting standards (HIPAA).</li>
+            <li>Partnered with QA teams to define test cases, acceptance criteria, and data verification checks supporting system testing and UAT.</li>
+            <li>Maintained requirements traceability matrix (RTM) throughout the SDLC to ensure delivery aligned with documented specifications.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">BRD / FSD</span><span class="exp-tag">Data Governance</span>
+            <span class="exp-tag">HIPAA</span><span class="exp-tag">RTM</span>
+            <span class="exp-tag">UAT</span><span class="exp-tag">Tableau</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-card" style="transition-delay:.3s">
+        <div class="exp-card-top">
+          <div>
+            <div class="exp-role">Data & Business Analyst</div>
+            <div class="exp-company">Winjit Technologies · India</div>
+          </div>
+          <div class="exp-badge">Oct 2015 — Oct 2019</div>
+        </div>
+        <div class="exp-card-body">
+          <ul class="exp-bullets">
+            <li>Led requirements gathering and analytics support for Mauritius Commercial Bank's mobile payments and UPI transformation initiative, supporting secure transaction data flows and integration requirements.</li>
+            <li>Supported regulatory-aligned reporting for SIDBI, ensuring data validation and compliance with Indian banking regulations.</li>
+            <li>Documented BRDs and FSDs; collaborated with engineering teams to implement secure transaction reporting and performance analytics.</li>
+            <li>Facilitated stakeholder workshops and translated business needs into data models, reporting metrics, and system enhancements.</li>
+            <li>Managed backlog grooming, sprint planning, and retrospectives using Jira and Confluence. Supported UAT by validating system outputs against financial reporting requirements.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">Banking Analytics</span><span class="exp-tag">BRD / FSD</span>
+            <span class="exp-tag">UPI / Payments</span><span class="exp-tag">Jira</span>
+            <span class="exp-tag">Confluence</span><span class="exp-tag">Agile</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- IMPACT -->
+<div class="impact-bg" id="impact">
+  <div class="impact-inner">
+    <div class="reveal">
+      <div class="impact-eyebrow">Measured Results</div>
+      <div class="impact-title">Delivered Impact</div>
+      <div class="impact-sub">Quantified outcomes across regulated, enterprise, and platform analytics environments.</div>
+    </div>
+    <div class="impact-grid">
+      <div class="imp-card">
+        <span class="imp-icon">⚡</span>
+        <div class="imp-num" data-target="60">0</div>
+        <div class="imp-label">% reduction in manual reporting effort through automated SQL and Python workflows</div>
+      </div>
+      <div class="imp-card" style="transition-delay:.1s">
+        <span class="imp-icon">🔒</span>
+        <div class="imp-num" data-target="30">0</div>
+        <div class="imp-label">% improvement in compliance and audit process efficiency with stronger governance controls</div>
+      </div>
+      <div class="imp-card" style="transition-delay:.2s">
+        <span class="imp-icon">🎯</span>
+        <div class="imp-num" data-target="15">0</div>
+        <div class="imp-label">% increase in model accuracy identifying predictive markers in large EHR datasets</div>
+      </div>
+      <div class="imp-card" style="transition-delay:.3s">
+        <span class="imp-icon">📈</span>
+        <div class="imp-num" data-target="40">0</div>
+        <div class="imp-label">% improvement in revenue transparency via automated KPI tracking for Sony Music streaming</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="proj-bg" id="projects">
+  <div class="sec-wrap">
+    <div class="reveal">
+      <div class="sec-eyebrow">Selected Projects</div>
+      <div class="sec-title">Work That <em>Demonstrates Fit</em></div>
+      <div class="sec-sub">Projects directly aligned to the Resy Credit Platform Data Analyst role — pipelines, governance, compliance, and analytics.</div>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-num">01</div>
+        <div class="proj-title">IPE → DWH Data Migration & Governance</div>
+        <p class="proj-desc">Led migration of operational and financial datasets from IPE to DWH at Realogic Works. Improved data lineage, documentation, audit readiness, and forecast reliability across cross-functional teams. Aligned with enterprise data governance standards.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">DWH</span><span class="proj-tag">SQL</span>
+          <span class="proj-tag">Data Governance</span><span class="proj-tag">Audit Readiness</span>
+        </div>
+      </div>
+      <div class="proj-card" style="transition-delay:.1s">
+        <div class="proj-num">02</div>
+        <div class="proj-title">NIH Healthcare Platform — BRDs, Compliance & Reporting</div>
+        <p class="proj-desc">Gathered and documented BRDs, FSDs, and data flow diagrams for NIH healthcare platforms. Defined data validation rules, maintained RTMs throughout SDLC, and supported HIPAA compliance and audit reporting. Directly relevant to credit and compliance data controls.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">BRD / FSD</span><span class="proj-tag">HIPAA</span>
+          <span class="proj-tag">RTM</span><span class="proj-tag">UAT</span>
+        </div>
+      </div>
+      <div class="proj-card" style="transition-delay:.2s">
+        <div class="proj-num">03</div>
+        <div class="proj-title">Banking Transaction Compliance & Analytics — SIDBI & Mauritius Bank</div>
+        <p class="proj-desc">Led requirements, data validation, and regulatory-aligned reporting for SIDBI and Mauritius Commercial Bank's UPI transformation. Built secure transaction data pipelines and supported compliance monitoring — highly relevant to credit platform data controls.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Banking / UPI</span><span class="proj-tag">Compliance</span>
+          <span class="proj-tag">SQL</span><span class="proj-tag">Data Validation</span>
+        </div>
+      </div>
+      <div class="proj-card" style="transition-delay:.3s">
+        <div class="proj-num">04</div>
+        <div class="proj-title">KPI Dashboard Automation — Operational Reporting</div>
+        <p class="proj-desc">Built and maintained KPI dashboards and recurring analytics reports using SQL, Tableau, and Power BI at Realogic Works. Automated Excel-based reporting workflows with macros and XLOOKUP, reducing manual errors and improving data freshness for leadership reviews.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Tableau</span><span class="proj-tag">Power BI</span>
+          <span class="proj-tag">SQL</span><span class="proj-tag">Excel Automation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="edu-bg" id="education">
+  <div class="sec-wrap">
+    <div class="reveal">
+      <div class="sec-eyebrow">Education & Certifications</div>
+      <div class="sec-title">Academic <em>Foundation</em></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-bar"></div>
+        <span class="edu-icon">🎓</span>
+        <div class="edu-yr">2022 — 2024</div>
+        <div class="edu-deg">M.S. Data Science</div>
+        <div class="edu-sch">Michigan Technological University · Houghton, US</div>
+        <span class="edu-badge">GPA 3.7 / 4.0</span>
+      </div>
+      <div class="edu-card" style="transition-delay:.08s">
+        <div class="edu-bar"></div>
+        <span class="edu-icon">💻</span>
+        <div class="edu-yr">2014 — 2016</div>
+        <div class="edu-deg">M.S. Computer Science</div>
+        <div class="edu-sch">University of Pune · Pune, India</div>
+        <span class="edu-badge">GPA 3.6 / 4.0</span>
+      </div>
+      <div class="edu-card" style="transition-delay:.16s">
+        <div class="edu-bar"></div>
+        <span class="edu-icon">📐</span>
+        <div class="edu-yr">April 2024</div>
+        <div class="edu-deg">Mathematical & Statistical Sciences</div>
+        <div class="edu-sch">Certification · Quantitative Methods</div>
+        <span class="edu-badge">Certified</span>
+      </div>
+      <div class="edu-card" style="transition-delay:.24s">
+        <div class="edu-bar"></div>
+        <span class="edu-icon">📊</span>
+        <div class="edu-yr">Google</div>
+        <div class="edu-deg">Advanced Google Analytics</div>
+        <div class="edu-sch">Ads Monetization · Performance Analysis</div>
+        <span class="edu-badge">Certified</span>
+      </div>
+      <div class="edu-card" style="transition-delay:.32s">
+        <div class="edu-bar"></div>
+        <span class="edu-icon">📖</span>
+        <div class="edu-yr">2015</div>
+        <div class="edu-deg">Peer-Reviewed Publication</div>
+        <div class="edu-sch">Int'l Journal of Advanced Research in CS · Vol 6, Issue 8</div>
+        <span class="edu-badge">Published</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-bg" id="contact">
+  <div class="contact-inner">
+    <div class="contact-logo-mark reveal">AmEx</div>
+    <h2 class="contact-title reveal">
+      Ready to Back<br><em>Resy's Data Platform.</em>
+    </h2>
+    <p class="contact-sub reveal">
+      Experienced in exactly what this role needs — pipelines, governance, compliance controls, SQL, Python, and cross-functional collaboration. Let's connect.
+    </p>
+    <div class="contact-links reveal">
+      <a href="mailto:shalakagnine9@gmail.com" class="c-btn c-btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+        Email Me
+      </a>
+      <a href="tel:+14087310352" class="c-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +1 (408) 731-0352
+      </a>
+      <a href="https://linkedin.com" target="_blank" class="c-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+    <div class="footer">Shalaka Gaidhani · Data Analyst · American Express Resy Application · 2025</div>
+  </div>
+</div>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+(function loop(){
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button,.sk-card,.proj-card,.exp-card,.imp-card,.fit-card,.edu-card,.hm-cell').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cur.style.width='18px';cur.style.height='18px';
+    ring.style.width='50px';ring.style.height='50px';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cur.style.width='10px';cur.style.height='10px';
+    ring.style.width='34px';ring.style.height='34px';
+  });
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.08});
+document.querySelectorAll('.reveal,.sk-card,.exp-card,.imp-card,.fit-card,.proj-card,.edu-card').forEach(el=>obs.observe(el));
+
+// Counters
+function countUp(el,target){
+  const span=el.querySelector('span');
+  const sufHTML=span?span.outerHTML:'';
+  let n=0;const step=target/60;
+  const t=setInterval(()=>{
+    n+=step;if(n>=target){n=target;clearInterval(t);}
+    el.innerHTML=Math.floor(n)+sufHTML;
+  },16);
+}
+const heroObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('[data-target]').forEach(el=>{
+        const span=el.querySelector('span');
+        const sufHTML=span?span.outerHTML:'';
+        let n=0,tgt=+el.dataset.target;const step=tgt/60;
+        const t=setInterval(()=>{n+=step;if(n>=tgt){n=tgt;clearInterval(t);}el.innerHTML=Math.floor(n)+sufHTML;},16);
+      });
+      heroObs.unobserve(e.target);
+    }
+  });
+},{threshold:.5});
+const hm=document.querySelector('.hero-metrics');if(hm)heroObs.observe(hm);
+
+const impObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('[data-target]').forEach(el=>{
+        let n=0,tgt=+el.dataset.target;const step=tgt/60;
+        const t=setInterval(()=>{n+=step;if(n>=tgt){n=tgt;clearInterval(t);}el.textContent=Math.floor(n);},16);
+      });
+      impObs.unobserve(e.target);
+    }
+  });
+},{threshold:.3});
+const ig=document.querySelector('.impact-grid');if(ig)impObs.observe(ig);
+
+// Stagger
+document.querySelectorAll('.exp-card').forEach((el,i)=>el.style.transitionDelay=i*.1+'s');
+document.querySelectorAll('.proj-card').forEach((el,i)=>el.style.transitionDelay=i*.1+'s');
+document.querySelectorAll('.edu-card').forEach((el,i)=>el.style.transitionDelay=i*.08+'s');
+document.querySelectorAll('.fit-card').forEach((el,i)=>el.style.transitionDelay=i*.08+'s');
+</script>
+</body>
+</html>
